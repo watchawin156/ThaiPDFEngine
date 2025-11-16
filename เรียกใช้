@@ -1,0 +1,29 @@
+import pdfMake from "pdfmake/build/pdfmake";
+import pdfFonts from "pdfmake/build/vfs_fonts";
+import { ThaiPDFEngine } from "./ThaiPDFEngine"; // ไฟล์ที่เราเพิ่งสร้าง
+
+// 1. สร้าง Instance
+const engine = new ThaiPDFEngine();
+
+// 2. เตรียมฟอนต์ (ถ้ายังไม่ได้ทำ VFS)
+// (ในทางปฏิบัติ คุณอาจจะ setup vfs_fonts มาแล้ว ก็ข้ามขั้นตอนนี้ได้)
+// const fontBase64 = await engine.loadFontBase64();
+// pdfMake.vfs = { 'THSarabunNew.ttf': fontBase64 };
+
+// ตั้งค่า Font Map
+pdfMake.fonts = {
+    THSarabunNew: {
+        normal: 'THSarabunNew.ttf',
+        bold: 'THSarabunNew.ttf',
+        italics: 'THSarabunNew.ttf',
+        bolditalics: 'THSarabunNew.ttf'
+    }
+};
+
+// 3. ประมวลผลข้อความ
+const rawText = "ข้อความภาษาไทยยาวๆ....";
+const pdfContent = engine.processText(rawText);
+
+// 4. สร้าง PDF
+const docDefinition = engine.createDocDefinition(pdfContent);
+pdfMake.createPdf(docDefinition).open();
